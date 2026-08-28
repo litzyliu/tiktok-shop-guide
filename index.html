@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark"><head><style id="qw-theme">:root {
+  --color-bg: #faf9fc;
+  --color-text: #131920;
+  --color-navbar-bg: #f9f9fb;
+  --color-bg-chat-view: #fcfcfd;
+  --color-bg-secondary: #fff;
+  --color-bg-tertiary: #f9fafb;
+  --color-bg-hover: #f3f4f6;
+  --color-surface: #f9fafb;
+  --color-surface-hover: #f3f4f6;
+  --color-surface-active: #e5e7eb;
+  --color-border: #0000001f;
+  --color-border-light: #0000000f;
+  --color-border-strong: #d1d5db;
+  --color-primary: #4200db;
+  --color-primary-dark: #35009e;
+  --color-primary-light: #8575ff;
+  --color-primary-bg: #e8e6ff;
+  --color-primary-hover-border: #35009e;
+  --color-nav-icon-active: #4200db;
+  --color-nav-hover-border: #4200db;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent);
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent);
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent);
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent);
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent);
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent);
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent);
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent);
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent);
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent);
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent);
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent);
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent);
+  --color-focus-ring: color-mix(in srgb, #4200db 50%, transparent);
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent);
+  --block-hover-outline: 1px dashed color-mix(in srgb, #4200db 50%, transparent);
+  --block-selected-outline: 1px solid #8575ff;
+  --block-selection-outline-offset: 2px;
+  --block-selected-halo: 0 0 8px color-mix(in srgb, #4200db 40%, transparent);
+  --color-accent: #4200db;
+  --color-accent-foreground: #4200db;
+  --color-accent-dark: #35009e;
+  --color-accent-light: #e8e6ff;
+  --color-accent-inverse: #fff;
+  --color-link: #4200db;
+  --color-primary-gradient-end: #e8e6ff;
+  --color-primary-bg-solid: #e8e6ff;
+  --color-user-bubble: #f3f3f7;
+  --color-user-bubble-text: #131920;
+  --color-text-secondary: #5e5e5e;
+  --color-text-tertiary: #656871;
+  --color-text-muted: #9ca3af;
+  --color-text-on-primary: #fff;
+  --color-success: #00802f;
+  --color-success-dark: #00471e;
+  --color-success-light: #d9ffd6;
+  --color-success-hover: #005c26;
+  --color-success-bg: #e6f5eb;
+  --color-success-border: #b3d9bf;
+  --color-success-foreground: #00802f;
+  --color-success-dark-foreground: #00471e;
+  --color-success-text: #00471e;
+  --color-error: #db0000;
+  --color-error-dark: #700000;
+  --color-error-light: #ffe0e0;
+  --color-error-hover: #ffe0e0;
+  --color-error-bg: #fceaea;
+  --color-error-border: #f2cccc;
+  --color-error-active-border: #db0000;
+  --color-error-foreground: #db0000;
+  --color-error-dark-foreground: #700000;
+  --color-error-inverse: #fff;
+  --color-error-text: #700000;
+  --color-warning: #f2b100;
+  --color-warning-dark: #573a00;
+  --color-warning-light: #fffbbd;
+  --color-warning-hover: #db9200;
+  --color-warning-bg: #fef7e6;
+  --color-warning-border: #f9dfa3;
+  --color-warning-foreground: #f2b100;
+  --color-warning-dark-foreground: #573a00;
+  --color-warning-inverse: #573a00;
+  --color-surface-warning: #fffbbd;
+  --color-text-warning: #573a00;
+  --color-info: #006ce0;
+  --color-info-dark: #002a66;
+  --color-info-light: #d1f1ff;
+  --color-info-hover: #003b8f;
+  --color-info-bg: #ebf3fc;
+  --color-info-border: #b3d1f0;
+  --color-info-foreground: #006ce0;
+  --color-info-dark-foreground: #002a66;
+  --color-info-inverse: #fff;
+  --color-overlay: #00000080;
+  --color-shadow: #00000014;
+  --color-hover: #0000000d;
+  --color-tooltip-bg: #000000d9;
+  --color-tooltip-text: #fff;
+  --color-voice-purple: #8575ff;
+  --color-voice-purple-dark: #4200db;
+  --color-voice-purple-light: #8575ff;
+  --color-voice-red: #db0000;
+  --color-voice-red-dark: #700000;
+  --color-voice-amber: #f2b100;
+  --color-voice-purple-glow: #4200db66;
+  --color-voice-red-glow: #db000066;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace;
+  --text-2xs: .5625rem;
+  --text-xs: .625rem;
+  --text-sm: .6875rem;
+  --text-base: .75rem;
+  --text-md: .8125rem;
+  --text-lg: .875rem;
+  --text-xl: 1rem;
+  --text-2xl: 1.125rem;
+  --text-3xl: 1.25rem;
+  --text-4xl: 1.5rem;
+  --text-5xl: 2rem;
+  --spacing-1: calc(.25rem * 1);
+  --spacing-1-5: calc(.25rem * 1.5);
+  --spacing-2: calc(.25rem * 2);
+  --spacing-3: calc(.25rem * 3);
+  --spacing-4: calc(.25rem * 4);
+  --spacing-5: calc(.25rem * 5);
+  --spacing-6: calc(.25rem * 6);
+  --spacing-7: calc(.25rem * 7);
+  --spacing-8: calc(.25rem * 8);
+  --spacing-9: calc(.25rem * 9);
+  --spacing-10: calc(.25rem * 10);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-card: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 8px;
+  --shadow-sm: 0 1px 2px #0000000d;
+  --shadow-md: 0 4px 12px #00000014;
+  --color-success-bg-solid: #d9ffd6;
+  --color-error-bg-solid: #ffe0e0;
+  --color-error-border-solid: #ffe0e0;
+  --color-warning-bg-solid: #fffbbd;
+  --color-warning-text: #573a00;
+  --color-info-bg-solid: #d1f1ff;
+  --color-info-bg-solid-alt: #d1f1ff;
+  --color-info-text: #002a66;
+  --color-info-text-alt: #002a66;
+  --color-emerald: #10b981;
+  --color-teal: #4ecdc4;
+  --color-code-bg: #f3f3f7;
+  --color-code-header-bg: #f1f3f5;
+  --color-code-text: #24292e;
+  --color-code-border: #e1e4e8;
+  --color-code-muted: #6a737d;
+  --color-inline-code-bg: #f3f3f7;
+  --color-inline-code-text: #24292e;
+  --color-inline-code-border: #e1e4e8;
+  --color-scrollbar-thumb: #d1d5db;
+  --color-scrollbar-track: transparent;
+  --color-graph-node-text: #333;
+  --color-graph-node-text-dim: #7f8c8d;
+  --color-graph-edge-default: #95a5a6;
+  --color-graph-edge-cross: #e67e22;
+  --color-graph-edge-text: #666;
+  --color-graph-edge-stroke: #fff;
+  --color-graph-highlight-bg: #ff6b6b;
+  --color-graph-highlight-border: #e74c3c;
+  --color-graph-search-bg: gold;
+  --color-graph-search-border: orange;
+  --color-graph-focus-border: #c0392b;
+  --color-graph-external-border: #95a5a6;
+  --color-graph-cat-file: #3498db;
+  --color-graph-cat-folder: #7f8c8d;
+  --color-graph-cat-file-aggregate: #2980b9;
+  --color-graph-cat-class: #9b59b6;
+  --color-graph-cat-function: #2ecc71;
+  --color-graph-cat-method: #1abc9c;
+  --color-graph-cat-variable: #f39c12;
+  --color-graph-cat-import: #d35400;
+  --color-graph-cat-module: #5b6abf;
+  --color-graph-cat-concept: #e74c3c;
+  --color-graph-cat-person: #ff6b6b;
+  --color-graph-cat-org: #4ecdc4;
+  --color-graph-cat-organization: #4ecdc4;
+  --color-graph-cat-product: #a29bfe;
+  --color-graph-cat-metric: #fd79a8;
+  --color-graph-cat-location: #34495e;
+  --color-graph-cat-date: #e056a0;
+  --color-graph-cat-code: #3498db;
+  --color-graph-cat-doc: #7f8c8d;
+  --color-graph-cat-url: #00b894;
+  --color-graph-cat-email: #6c5ce7;
+  --color-graph-cat-unknown: #bdc3c7;
+  --color-graph-rel-contains: #bdc3c7;
+  --color-graph-rel-extends: #9b59b6;
+  --color-graph-rel-implements: #3498db;
+  --color-graph-rel-imports: #e67e22;
+  --color-graph-rel-uses: #2ecc71;
+  --color-graph-rel-calls: #27ae60;
+  --color-graph-rel-references: #f39c12;
+  --color-graph-rel-related-to: #95a5a6;
+  --color-graph-rel-works-on: #e74c3c;
+  --color-graph-rel-owns: #1abc9c;
+  --color-graph-rel-depends-on: #e67e22;
+  --color-graph-rel-parent-of: #bdc3c7;
+  --qs-content: #fff;
+  --qs-main: #fff;
+  --qs-primary-foreground: #131920;
+  --qs-secondary-foreground: #656871;
+  --qs-tertiary-foreground: #9ca3af;
+  --qs-placeholder-foreground: #8c8c94;
+  --qs-divider: #dedee3;
+  --qs-default-border: #8c8c94;
+  --qs-neutral-soft: #b4b4bb;
+  --qs-neutral-gray-50: #f9fafb;
+  --qs-tertiary-background: #f9fafb;
+  --qs-action-hover: #f3f3f7;
+  --qs-primary-default: #4200db;
+  --qs-primary-dark: #35009e;
+  --qs-primary-light: #e8e6ff;
+  --qs-success-default: #00802f;
+  --qs-error-default: #db0000;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif;
+  --safe-top: 0px;
+  --safe-bottom: 0px;
+  --safe-left: 0px;
+  --safe-right: 0px;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif;
+  --qs-font-base-letter-spacing: .15px;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029;
+  --qs-width-modal-sm: 384px;
+  --qs-width-modal-md: 600px;
+  --qs-width-modal-lg: 1136px;
+  --qs-grid-gap: 16px;
+  --qs-grid-gap-xl: 24px;
+  --qs-primary-medium: #8575ff;
+  --qs-primary-inverse: #fff;
+  --qs-neutral-lightest: #f9f9fb;
+  --qs-neutral-light: #f3f3f7;
+  --qs-neutral-default: #dedee3;
+  --qs-neutral-medium: #8c8c94;
+  --qs-neutral-deep: #656871;
+  --qs-neutral-dark: #333843;
+  --qs-neutral-strong: #131920;
+  --qs-neutral-white: #fff;
+  --qs-neutral-black: #000;
+  --qs-success-medium: #005c26;
+  --qs-success-dark: #00471e;
+  --qs-success-light: #d9ffd6;
+  --qs-success-inverse: #fff;
+  --qs-info-default: #006ce0;
+  --qs-info-medium: #003b8f;
+  --qs-info-dark: #002a66;
+  --qs-info-light: #d1f1ff;
+  --qs-info-inverse: #fff;
+  --qs-warning-default: #f2b100;
+  --qs-warning-medium: #db9200;
+  --qs-warning-dark: #573a00;
+  --qs-warning-light: #fffbbd;
+  --qs-warning-inverse: #573a00;
+  --qs-warning-experimental: #f2b100;
+  --qs-warning-experimental-light: #fffbbd;
+  --qs-warning-experimental-light-foreground: #fffbbd;
+  --qs-error-medium: #900;
+  --qs-error-dark: #700000;
+  --qs-error-light: #ffe0e0;
+  --qs-error-inverse: #fff;
+  --qs-connection-default: #db3300;
+  --qs-connection-soft: #ff997a;
+  --qs-connection-light: #ffe0d6;
+  --qs-connection-dark: #661800;
+  --qs-automation-default: #b3008f;
+  --qs-automation-medium: #d600ba;
+  --qs-automation-soft: #ff94f1;
+  --qs-automation-light: #ffe0fb;
+  --qs-automation-dark: #660052;
+  --qs-insight-default: #a000b8;
+  --qs-insight-soft: #f299ff;
+  --qs-insight-light: #fce6ff;
+  --qs-insight-dark: #590066;
+  --qs-visualization-default: #7300e5;
+  --qs-visualization-soft: #d4a8ff;
+  --qs-visualization-light: #f2e5ff;
+  --qs-visualization-dark: #45008a;
+  --qs-spice: #ff9800;
+  --qs-coachmark: #006ce0;
+  --qs-brand: #fff;
+  --qs-brand-foreground: #131920;
+  --qs-brand-navbar: #131920;
+  --qs-brand-navbar-foreground: #fff;
+  --qs-brand-navbar-light: #dedee3;
+  --qs-brand-navbar-dark: #000;
+  --qs-application-navbar: #4200db;
+  --qs-application-navbar-foreground: #fff;
+  --qs-application-navbar-light: #e8e6ff;
+  --qs-application-navbar-dark: #35009e;
+  --qs-dimension: #4200db;
+  --qs-dimension-foreground: #fff;
+  --qs-dimension-experimental: #4200db;
+  --qs-dimension-experimental-foreground: #4200db;
+  --qs-measure: #00802f;
+  --qs-measure-foreground: #fff;
+  --qs-measure-experimental: #f2b100;
+  --qs-measure-experimental-foreground: #f2b100;
+  --qs-content-inverse: #333843;
+  --qs-content-inverse-active: #131920;
+  --qs-secondary: #dedee3;
+  --qs-disabled: #8c8c94;
+  --qs-divider-light: #f3f3f7;
+  --qs-hover-border: #333843;
+  --qs-active-border: #4200db;
+  --qs-disabled-border: #dedee3;
+  --qs-error-border: #ffe0e0;
+  --qs-error-active-border: #db0000;
+  --qs-disabled-foreground: #b4b4bb;
+  --qs-primary-inverse-foreground: #fff;
+  --qs-error-foreground: #db0000;
+  --qs-contrast-foreground: #131920;
+  --qs-main-foreground: #131920;
+  --qs-main-secondary-foreground: #656871;
+  --qs-action-disabled: #f3f3f7;
+  --qs-action-active: #e8e6ff;
+  --qs-default-badge: #dedee3;
+  --qs-tag-default: #dedee3;
+  --qs-tag-soft-border: #b4b4bb;
+  --qs-focus-offset: 1px;
+  --qs-toggle-tile-sm: calc(.25rem * 8);
+  --qs-toggle-tile-md: calc(.25rem * 12);
+  --qs-toggle-tile-lg: calc(.25rem * 15);
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029;
+  --react-pdf-text-layer: 1;
+  --highlight-bg-color: #b400aa;
+  --highlight-selected-bg-color: #006400;
+  --react-pdf-annotation-layer: 1;
+  --annotation-unfocused-field-background: url("data:image/svg+xml;charset=UTF-8,<svg width='1px' height='1px' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' style='fill:rgba(0, 54, 255, 0.13);'/></svg>");
+  --input-focus-border-color: Highlight;
+  --input-focus-outline: 1px solid Canvas;
+  --input-unfocused-border-color: transparent;
+  --input-disabled-border-color: transparent;
+  --input-hover-border-color: black;
+  --link-outline: none;
+  color-scheme: light;
+}
+body { background: var(--color-bg); color: var(--color-text); }
+a { color: var(--color-link, var(--color-primary)); }</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Shop 跨境电商完全指南</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root,[data-theme="dark"]{
+  --bg:#09090b;--bg-2:#111114;--bg-3:#18181b;--bg-4:#27272a;
+  --text:#fafafa;--text-2:#a1a1aa;--text-3:#71717a;
+  --border:rgba(255,255,255,.06);--border-h:rgba(255,255,255,.12);
+  --surface:rgba(255,255,255,.03);--surface-h:rgba(255,255,255,.06);
+  --glass:rgba(255,255,255,.04);--glass-border:rgba(255,255,255,.08);
+  --primary:#fe2c55;--primary-glow:rgba(254,44,85,.15);
+  --accent:#25f4ee;--accent-glow:rgba(37,244,238,.12);
+  --success:#34d399;--success-bg:rgba(52,211,153,.08);
+  --warn:#fbbf24;--warn-bg:rgba(251,191,36,.08);
+  --info:#60a5fa;--info-bg:rgba(96,165,250,.08);
+  --danger:#f87171;--danger-bg:rgba(248,113,113,.08);
+  --gradient:linear-gradient(135deg,var(--accent),var(--primary));
+  --shadow:0 0 0 1px var(--border),0 4px 24px rgba(0,0,0,.4);
+  --shadow-lg:0 0 0 1px var(--border),0 16px 48px rgba(0,0,0,.6);
+  --radius:16px;--radius-sm:8px;--radius-xs:4px;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+[data-theme="light"]{
+  --bg:#ffffff;--bg-2:#f9fafb;--bg-3:#f3f4f6;--bg-4:#e5e7eb;
+  --text:#111827;--text-2:#4b5563;--text-3:#9ca3af;
+  --border:rgba(0,0,0,.06);--border-h:rgba(0,0,0,.12);
+  --surface:rgba(0,0,0,.02);--surface-h:rgba(0,0,0,.04);
+  --glass:rgba(255,255,255,.7);--glass-border:rgba(0,0,0,.08);
+  --primary:#e11d48;--primary-glow:rgba(225,29,72,.08);
+  --accent:#0891b2;--accent-glow:rgba(8,145,178,.08);
+  --success:#059669;--success-bg:rgba(5,150,105,.06);
+  --warn:#d97706;--warn-bg:rgba(217,119,6,.06);
+  --info:#2563eb;--info-bg:rgba(37,99,235,.06);
+  --danger:#dc2626;--danger-bg:rgba(220,38,38,.06);
+  --shadow:0 0 0 1px var(--border),0 4px 24px rgba(0,0,0,.06);
+  --shadow-lg:0 0 0 1px var(--border),0 16px 48px rgba(0,0,0,.1);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* NOISE TEXTURE */
+body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.02'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+
+/* PROGRESS */
+.progress{position:fixed;top:0;left:0;height:2px;z-index:9999;background:var(--gradient);width:0%;transition:width 80ms linear;box-shadow:0 0 12px var(--primary-glow)}
+
+/* HERO */
+.hero{position:relative;padding:100px 40px 80px;text-align:center;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,var(--primary-glow) 0%,transparent 70%);opacity:.6;animation:pulse 6s ease-in-out infinite}
+.hero::after{content:'';position:absolute;top:-20%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 70%);opacity:.4;animation:pulse 8s ease-in-out infinite reverse}
+@keyframes pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.1)}}
+.hero-content{position:relative;z-index:1}
+.hero h1{font-size:clamp(28px,5vw,42px);font-weight:800;letter-spacing:-.03em;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* TOOLBAR */
+.toolbar{position:sticky;top:0;z-index:500;padding:12px 24px;display:flex;align-items:center;gap:12px;background:var(--glass);backdrop-filter:blur(20px) saturate(1.5);border-bottom:1px solid var(--glass-border);transition:all .3s var(--ease)}
+.toolbar-title{font-size:14px;font-weight:600;color:var(--text-2);flex:1;letter-spacing:-.01em}
+.btn-icon{width:32px;height:32px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--text-3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s var(--ease)}
+.btn-icon:hover{background:var(--surface-h);color:var(--text);border-color:var(--border-h);transform:scale(1.05)}
+
+/* LAYOUT */
+.layout{display:flex;max-width:1200px;margin:0 auto;position:relative}
+
+/* SIDEBAR */
+.sidebar{width:220px;position:sticky;top:57px;height:calc(100vh - 57px);overflow-y:auto;padding:24px 12px;flex-shrink:0}
+.sidebar::-webkit-scrollbar{width:0}
+.nav-dot-track{position:relative;padding-left:16px}
+.nav-dot-track::before{content:'';position:absolute;left:5px;top:12px;bottom:12px;width:1px;background:var(--border)}
+.nav-link{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:var(--radius-sm);font-size:13px;color:var(--text-3);text-decoration:none;transition:all .2s var(--ease);position:relative}
+.nav-link::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--border);flex-shrink:0;transition:all .2s var(--ease);position:relative;z-index:1}
+.nav-link:hover{color:var(--text)}
+.nav-link:hover::before{background:var(--text-3)}
+.nav-link.active{color:var(--primary)}
+.nav-link.active::before{background:var(--primary);box-shadow:0 0 8px var(--primary-glow)}
+
+/* MAIN */
+.main{flex:1;padding:24px 48px 80px;min-width:0}
+
+/* SECTIONS */
+.section{margin-bottom:56px;opacity:0;transform:translateY(30px);transition:opacity .6s var(--ease),transform .6s var(--ease);scroll-margin-top:70px}
+.section.visible{opacity:1;transform:translateY(0)}
+.section-header{display:flex;align-items:center;gap:14px;padding:18px 24px;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-border);border-radius:var(--radius);margin-bottom:20px;cursor:pointer;transition:all .25s var(--ease);user-select:none}
+.section-header:hover{border-color:var(--border-h);box-shadow:0 0 24px var(--primary-glow)}
+.section-icon{font-size:16px;color:var(--primary)}
+.section-title{font-size:17px;font-weight:700;flex:1;letter-spacing:-.02em}
+.section-toggle{font-size:12px;color:var(--text-3);transition:transform .3s var(--ease)}
+.section-header.collapsed .section-toggle{transform:rotate(-90deg)}
+.section-body{overflow:hidden;transition:max-height .4s var(--ease),opacity .3s var(--ease)}
+.section-body.collapsed{max-height:0!important;opacity:0}
+
+/* TYPOGRAPHY */
+h3{font-size:15px;font-weight:600;color:var(--text);margin:24px 0 12px;padding-left:12px;border-left:2px solid var(--primary)}
+p{font-size:14px;color:var(--text-2);margin-bottom:10px}
+ul,ol{padding-left:18px;margin-bottom:14px}
+li{font-size:14px;color:var(--text-2);margin-bottom:5px}
+strong{color:var(--text);font-weight:600}
+
+/* GLASS CARDS */
+.card{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:20px;margin-bottom:12px;transition:all .3s var(--ease);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent)}
+.card:hover{border-color:var(--border-h);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.card-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:16px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+
+/* TABLES */
+.table-wrap{overflow-x:auto;margin-bottom:16px;border-radius:var(--radius);border:1px solid var(--glass-border);background:var(--glass);backdrop-filter:blur(8px)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:12px 16px;color:var(--text-3);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border)}
+td{padding:12px 16px;color:var(--text-2);border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:none}
+tr{transition:background .15s var(--ease)}
+tr:hover td{background:var(--surface-h)}
+
+/* TAGS */
+.tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:100px;font-weight:600;letter-spacing:.02em}
+.tag-g{background:var(--success-bg);color:var(--success)}
+.tag-r{background:var(--danger-bg);color:var(--danger)}
+.tag-y{background:var(--warn-bg);color:var(--warn)}
+.tag-b{background:var(--info-bg);color:var(--info)}
+
+/* ALERTS */
+.alert{padding:14px 16px;border-radius:var(--radius-sm);margin-bottom:14px;font-size:13px;display:flex;align-items:flex-start;gap:10px;border:1px solid}
+.alert-warn{background:var(--warn-bg);border-color:rgba(251,191,36,.2)}
+.alert-info{background:var(--info-bg);border-color:rgba(96,165,250,.2)}
+.alert-ok{background:var(--success-bg);border-color:rgba(52,211,153,.2)}
+.alert i{margin-top:2px;flex-shrink:0}
+
+/* KPI */
+.kpi{text-align:center;padding:28px 16px}
+.kpi-val{font-size:36px;font-weight:800;letter-spacing:-.03em;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.kpi-lbl{font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+
+/* TIMELINE */
+.timeline{border-left:1px solid var(--border);padding-left:24px;margin:16px 0}
+.tl-item{margin-bottom:18px;position:relative}
+.tl-item::before{content:'';width:8px;height:8px;background:var(--bg);border:2px solid var(--primary);border-radius:50%;position:absolute;left:-29px;top:5px}
+.tl-lbl{font-size:12px;color:var(--primary);font-weight:700;letter-spacing:.02em}
+.tl-txt{font-size:13px;color:var(--text-2)}
+
+/* CODE */
+.code-block{background:var(--bg-3);padding:14px 20px;border-radius:var(--radius-sm);font-family:'SF Mono',Consolas,monospace;font-size:12px;overflow-x:auto;margin-bottom:14px;white-space:nowrap;color:var(--text-2);border:1px solid var(--border)}
+
+/* SCROLL TOP */
+.scroll-top{position:fixed;bottom:24px;right:24px;width:40px;height:40px;border-radius:50%;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-border);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;opacity:0;pointer-events:none;transition:all .3s var(--ease);z-index:999}
+.scroll-top.show{opacity:1;pointer-events:all}
+.scroll-top:hover{background:var(--primary);color:white;border-color:var(--primary);box-shadow:0 0 20px var(--primary-glow)}
+
+/* FOOTER */
+.footer{text-align:center;padding:48px 24px;color:var(--text-3);font-size:12px;border-top:1px solid var(--border)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .sidebar{display:none}
+  .main{padding:20px 16px 60px}
+  .hero{padding:60px 20px 48px}
+  .grid-3{grid-template-columns:1fr 1fr}
+}
+
+.card::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(300px circle at var(--glow-x,50%) var(--glow-y,50%),rgba(254,44,85,.06),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after{opacity:1}
+
+/* CUSTOM CURSOR */
+body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='8' fill='none' stroke='%23fe2c55' stroke-width='1.5' opacity='.8'/%3E%3Ccircle cx='10' cy='10' r='2' fill='%2325f4ee'/%3E%3C/svg%3E") 10 10, auto}
+a,button,.section-header{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='%2325f4ee' stroke-width='1.5' opacity='.9'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23fe2c55'/%3E%3C/svg%3E") 12 12, pointer}
+
+/* ANIMATED GRADIENT BORDER ON SECTION HEADERS */
+.section-header{position:relative;z-index:1;border:1px solid var(--glass-border);transition:all .3s var(--ease)}
+.section-header::before{content:'';position:absolute;inset:-1px;border-radius:var(--radius);padding:1px;background:linear-gradient(135deg,var(--primary),var(--accent),var(--primary));background-size:200% 200%;animation:gradientFlow 3s ease infinite;opacity:0;transition:opacity .4s var(--ease);z-index:-1;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.section-header:hover::before{opacity:1}
+.section-header:hover{border-color:transparent;box-shadow:0 0 30px var(--primary-glow)}
+@keyframes gradientFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* PARTICLE DOTS CANVAS */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4}
+
+/* GLOW TRAIL ON PROGRESS BAR */
+.progress{box-shadow:0 0 16px var(--primary),0 0 40px var(--primary-glow)}
+
+/* CARD SWEEP ANIMATION ON HOVER */
+.card{overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.04),transparent);transition:none}
+.card:hover::before{left:100%;transition:left .7s var(--ease)}
+
+/* NAV DOT PULSE ON ACTIVE */
+.nav-link.active::before{animation:dotPulse 2s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 4px var(--primary-glow)}50%{box-shadow:0 0 12px var(--primary),0 0 24px var(--primary-glow)}}
+
+/* SECTION HEADER GLOW LINE AT BOTTOM */
+.section-header::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--primary),var(--accent),transparent);opacity:0;transition:opacity .3s}
+.section-header:hover::after{opacity:.5}
+
+/* TABLE ROW HOVER GLOW */
+tr:hover td{background:var(--surface-h);box-shadow:inset 0 0 20px var(--primary-glow)}
+
+/* HERO ENHANCED */
+.hero{min-height:200px}
+.hero-content h1{text-shadow:0 0 60px var(--primary-glow)}
+
+
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="progress" id="progressBar"></div>
+
+<div class="hero">
+  <div class="hero-content">
+    <h1><i class="fa-brands fa-tiktok"></i> TikTok Shop 跨境电商完全指南</h1>
+  </div>
+</div>
+
+<div class="toolbar" id="toolbar">
+  <span class="toolbar-title"><i class="fa-brands fa-tiktok" style="color:var(--primary)"></i>&nbsp; Guide</span>
+  <button class="btn-icon" id="themeBtn" title="切换主题"><i class="fa-solid fa-sun"></i></button>
+  <button class="btn-icon" id="expandBtn" title="展开/折叠"><i class="fa-solid fa-arrows-up-down"></i></button>
+</div>
+
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+  <div class="nav-dot-track">
+    <a class="nav-link" href="#s1">基础认知</a>
+    <a class="nav-link" href="#s2">入驻方式</a>
+    <a class="nav-link" href="#s3">模式对比</a>
+    <a class="nav-link" href="#s4">注册流程</a>
+    <a class="nav-link" href="#s5">费用定价</a>
+    <a class="nav-link" href="#s6">物流方案</a>
+    <a class="nav-link" href="#s7">网络环境</a>
+    <a class="nav-link" href="#s8">ERP工具</a>
+    <a class="nav-link" href="#s9">合规要求</a>
+    <a class="nav-link" href="#s10">选品策略</a>
+    <a class="nav-link" href="#s11">达人运营</a>
+    <a class="nav-link" href="#s12">广告投放</a>
+    <a class="nav-link" href="#s13">财务退税</a>
+    <a class="nav-link" href="#s14">避坑指南</a>
+    <a class="nav-link" href="#s15">行动路径</a>
+  </div>
+</nav>
+
+<main class="main">
+<section class="section" id="s1"><div class="section-header" onclick="toggle(this)"><i class="fa-solid fa-circle-info section-icon"></i><span class="section-title">一、TikTok Shop 基础认知</span><i class="fa-solid fa-chevron-down section-toggle"></i></div><div class="section-body"><p>TikTok Shop 是 TikTok 内置电商功能，买家在<strong>短视频、直播、商城 Tab</strong> 中直接下单。</p><h3>已开通市场</h3><div class="grid-3"><div class="card"><div class="card-title">🌎 北美</div><p>美国、加拿大（试点）</p></div><div class="card"><div class="card-title">🌍 欧洲</div><p>英德法意西等14国</p></div><div class="card"><div class="card-title">🌏 亚洲</div><p>印泰越马菲新韩日</p></div></div><div class="alert alert-info"><i class="fa-solid fa-lightbulb"></i><span>短视频带货GMV占比62-68%。不开Shop等于放弃最大流量入口。</span></div></div></section>
+
+<section class="section" id="s2"><div class="section-header" onclick="toggle(this)"><i class="fa-solid fa-door-open section-icon"></i><span class="section-title">二、入驻方式</span><i class="fa-solid fa-chevron-down section-toggle"></i></div><div class="section-body"><div class="grid-2"><div class="card"><div class="card-title">🌐 跨境模式（推荐）</div><ul><li>TikTok Shop Global Selling</li><li>无需海外公司</li><li>需中国有限责任公司营业执照</li></ul></div><div class="card"><div class="card-title">🏠 本土模式</div><ul><li>需注册本地公司</li><li>需当地税号+银行</li><li>权重更高审核更严</li></ul></div></div><div class="alert alert-warn"><i class="fa-solid fa-triangle-exclamation"></i><span><strong>2026：</strong>全面清退个体户，仅接受有限责任公司。</span></div></div></section>
+
+<section class="section" id="s3"><div class="section-header" onclick="toggle(this)"><i class="fa-solid fa-code-compare section-icon"></i><span class="section-title">三、全托管 / 半托管 / 自运营</span><i class="fa-solid fa-chevron-down section-toggle"></i></div><div class="section-body"><div class="table-wrap"><table><thead><tr><th>维度</th><th>🟢 全托管</th><th>🟡 半托管</th><th>🔵 自运营</th></tr></thead><tbody><tr><td>核心</td><td>你只管供货</td><td>你管商品+定价</td><td>你管全部</td></tr><tr><td>定价权</td><td><span class="tag tag-r">平台定</span></td><td><span class="tag tag-g">卖家定</span></td><td><span class="tag tag-g">卖家定</span></td></tr><tr><td>物流</td><td>平台安排</td><td>平台安排</td><td>FBT（美区强制）</td></tr><tr><td>门槛</td><td><span class="tag tag-g">最低</span></td><td><span class="tag tag-y">中等</span></td><td><span class="tag tag-r">最高</span></td></tr><tr><td>利润</td><td>低</td><td>中等</td><td>最高</td></tr><tr><td>适合</td><td>工厂/新手</td><td>有供应链</td><td>有品牌+团队</td></tr></tbody></table></div><div class="alert alert-ok"><i class="fa-solid fa-route"></i><span><strong>推荐：</strong>全托管试水 → 验证市场 → 升级</span></div></div></section>
+
+<section class="section" id="s4"><div class="section-header" onclick="toggle(this)"><i class="fa-solid fa-file-signature section-icon"></i><span class="section-title">四、注册流程与材料</span><i class="fa-solid fa-chevron-down section-toggle"></i></div><div class="section-body"><div class="table-wrap"><table><thead><tr><th>材料</th><th>说明</th></tr></thead><tbody><tr><td>企业营业执照</td><td>有限责任公司（含进出口）</td></tr><tr><td>法人身份证</td><td>正反面</td></tr><tr><td>收款工具</td><td>连连 / Payoneer / PingPong</td></tr><tr><td>海关备案</td><td>对外贸易经营者备案（建议）</td></tr></tbody></table></div><h3>注册步骤</h3><div class="timeline"><div class="tl-item"><div class="tl-lbl">Step 1</div><div class="tl-txt">注册 Seller Center</div></div><div class="tl-item"><div class="tl-lbl">Step 2</div><div class="tl-txt">提交企业资质</div></div><div class="tl-item"><div class="tl-lbl">Step 3</div><div class="tl-txt">填写税务信息</div></div><div class="tl-item"><div class="tl-lbl">Step 4</div><div class="tl-txt">绑定收款账户</div></div><div class="tl-item"><div class="tl-lbl">Step 5</div><div class="tl-txt">审核 1-6 天</div></div><div class="tl-item"><div class="tl-lbl">Step 6</div><div class="tl-txt">保证金 $1,500</div></div><div class="tl-item"><div class="tl-lbl">Step 7</div><div class="tl-txt">上架商品 → 开售</div></div></div></div></section>
+
+<section class="section" id="s5"><div class="section-header" onclick="toggle(this)"><i class="fa-solid fa-calculator section-icon"></i><span class="section-title">五、费用结构与定价</span><i class="fa-solid fa-chevron-down section-toggle"></i></div><div class="section-body"><div class="grid-3"><div class="card kpi"><div class="kpi-val" data-count="6">0</div><div class="kpi-lbl">平台佣金 %</div></div><div class="card kpi"><div class="kpi-val" data-count="2">0</div><div class="kpi-lbl">支付处理 %</div></div><div class="card kpi"><div class="kpi-val" data-count="20">0</div><div class="kpi-lbl">达人佣金 %</div></div></div><div class="code-block">售价 ≥ 产品成本 + 头程 + FBT + 佣金6% + 达人15% + 退货10% + 手续费1.5% + 利润20%+　｜　实际综合成本 ≈ 售价的 35%-55%</div></div></section>
+
+<section class="section" id="s6"><div class="section-header" onclick="toggle(this)"><i class="fa-solid fa-truck-fast section-icon"></i><span class="section-title">六、物流方案</span><i class="fa-solid fa-chevron-down section-toggle"></i></div><div class="section-body"><div class="code-block">中国工厂 → 头程运输 → FBT/海外仓 → 尾程配送 → 买家</div><div class="table-wrap"><table><thead><tr><th>头程</th><th>时效</th><th>成本</th><th>适合</th></tr></thead><tbody><tr><td>海运</td><td>20-35天</td><td>¥8-15/kg</td><td>大批量</td></tr><tr><td>空运</td><td>7-15天</td><td>¥25-45/kg</td><td>常规</td></tr><tr><td>快递</td><td>3-7天</td><td>¥50-80/kg</td><td>紧急</td></tr></tbody></table></div><h3>FBT 仓储费</h3><div class="table-wrap"><table><thead><tr><th>时段</th><th>费用</th></tr></thead><tbody><tr><td>≤30天</td><td><span class="tag tag-g">免费</span></td></tr><tr><td>31-60天</td><td>按日计费</td></tr><tr><td>&gt;90天</td><td><span class="tag tag-r">高额附加</span></td></tr></tbody></table></div><div class="alert alert-warn"><i class="fa-solid fa-triangle-exclamation"></i><span>2026.3起美区强制FBT，自发货已下线。</span></div></div></section>
+
+<section class="section" id="s7"><div class="section-header" onclick="toggle(this)"><i class="fa-solid fa-wifi section-icon"></i><span class="section-title">七、网络环境</span><i class="fa-solid fa-chevron-down section-toggle"></i></div><div class="section-body"><div class="grid-2"><div class="card"><div class="card-title">✅ 不需要</div><p>Seller Center 后台 — 国内直接访问</p></div><div class="card"><div class="card-title">⚠️ 需要</div><p>TikTok App 发视频/直播</p></div></div><div class="table-wrap"><table><thead><tr><th>方案</th><th>适合</th><th>成本</th></tr></thead><tbody><tr><td>iPhone+海外SIM+住宅IP</td><td>个人</td><td>¥100-300/月</td></tr><tr><td>海外VPS</td><td>团队</td><td>¥100-500/月</td></tr><tr><td>防关联浏览器</td><td>多号</td><td>¥200-500/月</td></tr></tbody></table></div><div class="alert alert-warn"><i class="fa-solid fa-ban"></i><span>禁忌：免费VPN · 频繁切换 · 同IP多号 · 机房IP</span></div></div></section>
+
+<section class="section" id="s8"><div class="section-header" onclick="toggle(this)"><i class="fa-solid fa-toolbox section-icon"></i><span class="section-title">八、ERP 与工具</span><i class="fa-solid fa-chevron-down section-toggle"></i></div><div class="section-body"><div class="table-wrap"><table><thead><tr><th>ERP</th><th>特点</th><th>价格</th></tr></thead><tbody><tr><td><strong>店小秘</strong></td><td>官方认证 180万+用户</td><td><span class="tag tag-g">免费</span></td></tr><tr><td>妙手</td><td>达人建联强</td><td>基础免费</td></tr><tr><td>BigSeller</td><td>东南亚强</td><td>免费版</td></tr><tr><td>4Seller</td><td>首家集成官方物流</td><td>免费版</td></tr></tbody></table></div></div></section>
+
+<section class="section" id="s9"><div class="section-header" onclick="toggle(this)"><i class="fa-solid fa-scale-balanced section-icon"></i><span class="section-title">九、各市场合规</span><i class="fa-solid fa-chevron-down section-toggle"></i></div><div class="section-body"><div class="table-wrap"><table><thead><tr><th>市场</th><th>合规</th><th>易踩坑</th></tr></thead><tbody><tr><td>🇺🇸 美国</td><td>FDA·FCC·CPSIA·Prop65</td><td>英文标签 电池认证</td></tr><tr><td>🇬🇧 英国</td><td>UKCA·VAT·WEEE</td><td>英标三脚插</td></tr><tr><td>🇪🇺 欧洲</td><td>CE·REACH·GPSR·VAT·EPR</td><td>欧盟授权代表</td></tr><tr><td>🌏 东南亚</td><td>清真认证·当地语言</td><td>猪成分禁止</td></tr></tbody></table></div></div></section>
+
+<section class="section" id="s10"><div class="section-header" onclick="toggle(this)"><i class="fa-solid fa-magnifying-glass-chart section-icon"></i><span class="section-title">十、选品策略</span><i class="fa-solid fa-chevron-down section-toggle"></i></div><div class="section-body"><ul><li>✅ 视觉冲击强 15-60秒展示</li><li>✅ 客单价$15-$60</li><li>✅ 轻便·有前后对比</li><li>❌ 仿牌·太重·高退货率</li></ul><div class="grid-3"><div class="card"><div class="card-title">💄 美妆</div><p>变色唇膏 美容仪</p></div><div class="card"><div class="card-title">🏠 家居</div><p>收纳 清洁 LED</p></div><div class="card"><div class="card-title">🍳 厨房</div><p>切菜神器 创意杯</p></div><div class="card"><div class="card-title">🏃 运动</div><p>瑜伽服 按摩枪</p></div><div class="card"><div class="card-title">🐾 宠物</div><p>智能喂食器</p></div><div class="card"><div class="card-title">📱 3C</div><p>手机壳 无线充</p></div></div></div></section>
+
+<section class="section" id="s11"><div class="section-header" onclick="toggle(this)"><i class="fa-solid fa-handshake section-icon"></i><span class="section-title">十一、达人合作</span><i class="fa-solid fa-chevron-down section-toggle"></i></div><div class="section-body"><div class="table-wrap"><table><thead><tr><th>方式</th><th>说明</th></tr></thead><tbody><tr><td>公开计划</td><td>设佣金，所有达人可申请</td></tr><tr><td>定向计划</td><td>指定邀请特定达人</td></tr><tr><td>店铺计划</td><td>全店通用佣金率</td></tr></tbody></table></div><p><strong>佣金：</strong>美妆15-25% · 服饰15-20% · 家居3C 10-15% · 新品期25-30%</p><div class="alert alert-info"><i class="fa-solid fa-lightbulb"></i><span>前期铺中小达人（1-10万粉），CPS零风险，达人优先于广告。</span></div></div></section>
+
+<section class="section" id="s12"><div class="section-header" onclick="toggle(this)"><i class="fa-solid fa-bullhorn section-icon"></i><span class="section-title">十二、广告投放</span><i class="fa-solid fa-chevron-down section-toggle"></i></div><div class="section-body"><p>需单独开通 <strong>TikTok Ads Manager</strong>。</p><div class="table-wrap"><table><thead><tr><th>产品</th><th>用途</th></tr></thead><tbody><tr><td>GMV Max</td><td>自动优化订单最大化</td></tr><tr><td>Shop Ads</td><td>推商品链接</td></tr><tr><td>Video Shopping Ads</td><td>带货视频加推</td></tr><tr><td>LIVE Shopping Ads</td><td>直播引流</td></tr></tbody></table></div><p>从 $50-100/天 起步，跑出好素材再放大。</p></div></section>
+
+<section class="section" id="s13"><div class="section-header" onclick="toggle(this)"><i class="fa-solid fa-coins section-icon"></i><span class="section-title">十三、财务与退税</span><i class="fa-solid fa-chevron-down section-toggle"></i></div><div class="section-body"><h3>收款工具</h3><div class="table-wrap"><table><thead><tr><th>工具</th><th>费率</th><th>到账</th><th></th></tr></thead><tbody><tr><td><strong>连连</strong></td><td>0.7-1%</td><td>当天</td><td><span class="tag tag-g">首选</span></td></tr><tr><td>Payoneer</td><td>≤1.2%</td><td>1-2天</td><td>全球认可</td></tr><tr><td>PingPong</td><td>1%</td><td>1-2天</td><td></td></tr></tbody></table></div><h3>退税模式</h3><div class="table-wrap"><table><thead><tr><th>模式</th><th>适用</th><th>退税</th><th>建议</th></tr></thead><tbody><tr><td>9610</td><td>散单</td><td><span class="tag tag-y">免税</span></td><td>全托管起步</td></tr><tr><td>9710</td><td>批量</td><td><span class="tag tag-g">9-13%</span></td><td>半托/自运营</td></tr><tr><td>9810</td><td>海外仓</td><td><span class="tag tag-g">9-13%</span></td><td>海外仓卖家</td></tr></tbody></table></div><h3>新手方案</h3><div class="table-wrap"><table><thead><tr><th>月销</th><th>方案</th><th>月成本</th></tr></thead><tbody><tr><td>&lt;5万</td><td>小规模+9610+代记账</td><td>¥500-800</td></tr><tr><td>5-30万</td><td>一般纳税人+退税</td><td>¥2k-5k</td></tr><tr><td>30万+</td><td>海南公司+退税+所得税15%</td><td>¥5k-10k</td></tr></tbody></table></div></div></section>
+
+<section class="section" id="s14"><div class="section-header" onclick="toggle(this)"><i class="fa-solid fa-triangle-exclamation section-icon"></i><span class="section-title">十四、避坑指南</span><i class="fa-solid fa-chevron-down section-toggle"></i></div><div class="section-body"><div class="grid-2"><div class="card"><div class="card-title">💸 回款周期</div><p>采购→回款45-60天</p></div><div class="card"><div class="card-title">⚖️ 侵权</div><p>TRO增89%，不卖仿牌</p></div><div class="card"><div class="card-title">📦 退货</div><p>美区10-20%，无法回国</p></div><div class="card"><div class="card-title">💰 隐性费用</div><p>汇率·手续费·仓储·寄样</p></div><div class="card"><div class="card-title">📊 库存</div><p>首批每SKU 100-200件</p></div><div class="card"><div class="card-title">📋 包装</div><p>不能全中文 需英文说明</p></div></div></div></section>
+
+<section class="section" id="s15"><div class="section-header" onclick="toggle(this)"><i class="fa-solid fa-rocket section-icon"></i><span class="section-title">十五、新手行动路径</span><i class="fa-solid fa-chevron-down section-toggle"></i></div><div class="section-body"><h3>启动 3-5 万（全托管）</h3><div class="table-wrap"><table><thead><tr><th>项目</th><th>金额</th></tr></thead><tbody><tr><td>注册公司</td><td>¥2-3k</td></tr><tr><td>保证金</td><td>¥10,000</td></tr><tr><td>首批+发仓</td><td>¥10-20k</td></tr><tr><td>素材+杂</td><td>¥2-4k</td></tr></tbody></table></div><h3>时间线</h3><div class="timeline"><div class="tl-item"><div class="tl-lbl">W1-2</div><div class="tl-txt">注册 + 收款 + 入驻</div></div><div class="tl-item"><div class="tl-lbl">W2-3</div><div class="tl-txt">选品 + 供应商 + 样品</div></div><div class="tl-item"><div class="tl-lbl">W3-4</div><div class="tl-txt">素材 + Listing + 采购</div></div><div class="tl-item"><div class="tl-lbl">W4-6</div><div class="tl-txt">发货 + 上架 + 达人</div></div><div class="tl-item"><div class="tl-lbl">W6-8</div><div class="tl-txt">出单 + 优化</div></div><div class="tl-item"><div class="tl-lbl">M2-3</div><div class="tl-txt">稳定 → 升级模式</div></div></div><h3>原则</h3><div class="grid-3"><div class="card" style="text-align:center"><strong>先别辞职</strong><br><small style="color:var(--text-3)">兼职可做</small></div><div class="card" style="text-align:center"><strong>选轻小件</strong><br><small style="color:var(--text-3)">物流便宜</small></div><div class="card" style="text-align:center"><strong>先做美区</strong><br><small style="color:var(--text-3)">市场最大</small></div><div class="card" style="text-align:center"><strong>3-5 SKU</strong><br><small style="color:var(--text-3)">集中爆款</small></div><div class="card" style="text-align:center"><strong>达人优先</strong><br><small style="color:var(--text-3)">CPS零风险</small></div><div class="card" style="text-align:center"><strong>2周换品</strong><br><small style="color:var(--text-3)">及时止损</small></div></div></div></section>
+</main>
+</div>
+
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0})"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="footer"><p>📌 2026年8月 · TikTok规则变化快请关注官方</p></div>
+
+<script>
+// === SECTION TOGGLE ===
+function toggle(h){
+  const b=h.nextElementSibling;
+  if(b.classList.contains('collapsed')){
+    b.classList.remove('collapsed');
+    b.style.maxHeight=b.scrollHeight+'px';
+    h.classList.remove('collapsed');
+  } else {
+    b.style.maxHeight=b.scrollHeight+'px';
+    requestAnimationFrame(()=>b.classList.add('collapsed'));
+    h.classList.add('collapsed');
+  }
+}
+
+// === THEME TOGGLE ===
+document.getElementById('themeBtn').addEventListener('click',function(){
+  const d=document.documentElement;
+  const isDark=d.getAttribute('data-theme')==='dark';
+  d.setAttribute('data-theme',isDark?'light':'dark');
+  this.innerHTML=isDark?'<i class="fa-solid fa-moon"></i>':'<i class="fa-solid fa-sun"></i>';
+});
+
+// === EXPAND/COLLAPSE ALL ===
+let exp=true;
+document.getElementById('expandBtn').addEventListener('click',()=>{
+  exp=!exp;
+  document.querySelectorAll('.section-body').forEach(b=>{
+    if(exp){b.classList.remove('collapsed');b.style.maxHeight=b.scrollHeight+'px'}
+    else{b.style.maxHeight=b.scrollHeight+'px';requestAnimationFrame(()=>b.classList.add('collapsed'))}
+  });
+  document.querySelectorAll('.section-header').forEach(h=>{
+    if(!exp)h.classList.add('collapsed');else h.classList.remove('collapsed');
+  });
+});
+
+// === SCROLL PROGRESS + SCROLL TOP ===
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY;
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('progressBar').style.width=(s/h*100)+'%';
+  document.getElementById('scrollTopBtn').classList.toggle('show',s>400);
+});
+
+// === ACTIVE NAV — scroll-position based (FIXED) ===
+const sections=document.querySelectorAll('.section');
+const navLinks=document.querySelectorAll('.nav-link');
+const toolbarH=70;
+
+function updateActiveNav(){
+  let current='';
+  sections.forEach(sec=>{
+    const rect=sec.getBoundingClientRect();
+    // A section is "current" if its top is above the middle of the viewport
+    if(rect.top <= toolbarH + 100){
+      current=sec.id;
+    }
+  });
+  navLinks.forEach(l=>{
+    l.classList.remove('active');
+    if(l.getAttribute('href')==='#'+current) l.classList.add('active');
+  });
+}
+window.addEventListener('scroll',updateActiveNav,{passive:true});
+updateActiveNav();
+
+// === SCROLL REVEAL ===
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.06});
+sections.forEach(s=>revObs.observe(s));
+
+// === NAV CLICK — smooth scroll with offset ===
+navLinks.forEach(link=>{
+  link.addEventListener('click',function(e){
+    e.preventDefault();
+    const t=document.getElementById(this.getAttribute('href').substring(1));
+    if(t){
+      const top=t.getBoundingClientRect().top+window.pageYOffset-toolbarH;
+      window.scrollTo({top,behavior:'smooth'});
+    }
+  });
+});
+
+// === INIT SECTION BODIES ===
+document.querySelectorAll('.section-body').forEach(b=>{b.style.maxHeight=b.scrollHeight+'px'});
+
+// === KPI COUNTER ANIMATION ===
+const counterObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const target=parseInt(el.dataset.count);
+      let current=0;
+      const duration=800;
+      const startTime=performance.now();
+      function animate(now){
+        const elapsed=now-startTime;
+        const progress=Math.min(elapsed/duration,1);
+        // easeOutExpo
+        const eased=1-Math.pow(2,-10*progress);
+        current=Math.round(eased*target);
+        el.textContent='~'+current;
+        if(progress<1)requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+      counterObs.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('[data-count]').forEach(el=>counterObs.observe(el));
+
+// === CARD MOUSE GLOW EFFECT ===
+document.querySelectorAll('.card').forEach(card=>{
+  card.addEventListener('mousemove',function(e){
+    const rect=this.getBoundingClientRect();
+    const x=e.clientX-rect.left;
+    const y=e.clientY-rect.top;
+    this.style.setProperty('--glow-x',x+'px');
+    this.style.setProperty('--glow-y',y+'px');
+  });
+});
+
+// === PARTICLE BACKGROUND ===
+(function(){
+  const c=document.getElementById('particles');
+  const ctx=c.getContext('2d');
+  let w,h,particles=[];
+  function resize(){w=c.width=window.innerWidth;h=c.height=window.innerHeight}
+  resize();window.addEventListener('resize',resize);
+  class P{
+    constructor(){this.reset()}
+    reset(){this.x=Math.random()*w;this.y=Math.random()*h;this.vx=(Math.random()-.5)*.3;this.vy=(Math.random()-.5)*.3;this.r=Math.random()*1.5+.5;this.alpha=Math.random()*.4+.1;this.color=Math.random()>.5?'139,92,246':'236,240,255'}
+    update(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>w||this.y<0||this.y>h)this.reset()}
+    draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle='rgba('+this.color+','+this.alpha+')';ctx.fill()}
+  }
+  for(let i=0;i<50;i++)particles.push(new P());
+  function animate(){ctx.clearRect(0,0,w,h);particles.forEach(p=>{p.update();p.draw()});
+    // Draw connections
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x;const dy=particles[i].y-particles[j].y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<120){ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.strokeStyle='rgba(139,92,246,'+(1-dist/120)*.1+')';ctx.stroke()}
+      }
+    }
+    requestAnimationFrame(animate)}
+  animate();
+})();
+
+
+
+
+</script>
+
+
+
+</body></html>
